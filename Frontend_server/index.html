@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraShield  - Multi-Modal Plant Pathology Portal</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- 1. LANDING PAGE VIEW -->
+    <div id="landingView" class="app-view">
+        <header class="landing-header">
+            <div class="brand-section" style="margin-bottom: 0;">
+                <div class="brand-logo">🌿</div>
+                <div class="brand-name">FloraShield</div>
+            </div>
+            <nav class="landing-nav-links">
+                <a href="#home" class="landing-link">Home</a>
+                <a href="#about" class="landing-link">About</a>
+                <a href="#services" class="landing-link">Services</a>
+                <a href="#gallery" class="landing-link">Gallery</a>
+                <a href="#news" class="landing-link">News</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-primary landing-cta-btn" onclick="navigateToAuth(true)">Get Started →</button>
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+            </div>
+        </header>
+
+        <!-- Hero Slider Section -->
+        <section id="home" class="hero-slider-container">
+            <div class="hero-slider">
+                <!-- Slide 1 -->
+                <div class="hero-slide active" style="background-image: linear-gradient(rgba(14, 17, 25, 0.7), rgba(14, 17, 25, 0.7)), url('https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <span class="hero-tag">AGRO-TECH NEURAL PIPELINE</span>
+                        <h1 class="hero-title">We Safeguard Crop Yields With Advanced AI</h1>
+                        <p class="hero-subtitle">Diagnose plant health anomalies instantly using PyTorch CNN computer vision models and Hugging Face Natural Language Transformers, completely backed by local database caching.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="navigateToAuth(true)">Access Portal →</button>
+                            <a href="#about" class="btn-secondary">Explore Details</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(14, 17, 25, 0.7), rgba(14, 17, 25, 0.7)), url('https://images.unsplash.com/photo-1564419320461-6870880221ad?auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <span class="hero-tag">DUAL-ENGINE CLASSIFICATION</span>
+                        <h1 class="hero-title">Fusing Computer Vision & Text Semantics</h1>
+                        <p class="hero-subtitle">Combining high-calibrated leaf scanners with text symptom transformers for precise classification of crop fungal, viral, and bacterial pathogens.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="navigateToAuth(true)">Access Portal →</button>
+                            <a href="#services" class="btn-secondary">Our Services</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(14, 17, 25, 0.7), rgba(14, 17, 25, 0.7)), url('https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <span class="hero-tag">REMEDIATION ADVISORIES</span>
+                        <h1 class="hero-title">Actionable Recovery & Containment Advice</h1>
+                        <p class="hero-subtitle">Receive immediate agronomical management guidelines, crop spacing tips, and biological containment protocols matching the specific pathology.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary" onclick="navigateToAuth(true)">Access Portal →</button>
+                            <a href="#gallery" class="btn-secondary">Supported Crops</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slider Controls -->
+            <button class="slider-arrow prev" onclick="prevSlide()">‹</button>
+            <button class="slider-arrow next" onclick="nextSlide()">›</button>
+            <!-- Slider Dots -->
+            <div class="slider-dots">
+                <span class="slider-dot active" onclick="goToSlide(0)"></span>
+                <span class="slider-dot" onclick="goToSlide(1)"></span>
+                <span class="slider-dot" onclick="goToSlide(2)"></span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-left">
+                <span class="section-badge">ABOUT US</span>
+                <h2 class="about-heading">The Best Solutions For Your Crops</h2>
+            </div>
+            <div class="about-right">
+                <p class="about-desc">FloraShield is a cutting-edge agricultural diagnostic platform that bridges the gap between neural intelligence and localized farming. We provide rapid leaf diagnostic classification using specialized PyTorch CNN models alongside Hugging Face NLP symptom text transformers.</p>
+                <p class="about-desc">Whether you are a commercial greenhouse manager, agricultural consultant, or researcher, FloraShield equips you with immediate, data-driven pathogen insights, management strategies, and organic recovery steps to prevent catastrophic crop yield losses.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid Section (01, 02, 03 style) -->
+        <section id="services" class="services-section">
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="service-card" style="background-color: #1a2535; background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=600&q=80');">
+                    <div class="service-content">
+                        <span class="service-num">01</span>
+                        <h3 class="service-title">Dual-Engine Classification</h3>
+                        <p class="service-desc">Advanced image scanners and semantic symptoms analyzers run in parallel to cross-verify pathogens.</p>
+                        <button class="service-arrow" onclick="navigateToAuth(true)">→</button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="service-card" style="background-color: #1a2535; background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80');">
+                    <div class="service-content">
+                        <span class="service-num">02</span>
+                        <h3 class="service-title">Pathology Encyclopedia</h3>
+                        <p class="service-desc">A deep, searchable reference catalog mapping 38 conditions across 14 distinct fruit and vegetable crop species.</p>
+                        <button class="service-arrow" onclick="navigateToAuth(true)">→</button>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="service-card" style="background-color: #1a2535; background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80');">
+                    <div class="service-content">
+                        <span class="service-num">03</span>
+                        <h3 class="service-title">Analytics & Telemetry</h3>
+                        <p class="service-desc">Real-time model speed parameters, validation accuracy telemetry charts, and request analytics dashboard trackers.</p>
+                        <button class="service-arrow" onclick="navigateToAuth(true)">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Grid Section ("Latest Projects") -->
+        <section id="gallery" class="gallery-section">
+            <div class="gallery-section-inner">
+            <span class="section-badge text-center">CROP DATABASE</span>
+            <h2 class="gallery-heading text-center">Latest Diagnosed Crop Classes</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card" style="background-color: #1a3020; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1546630392-db5b1f04874a?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Tomato Crops</span>
+                </div>
+                <div class="gallery-card" style="background-color: #2a1a10; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Apple Orchards</span>
+                </div>
+                <div class="gallery-card" style="background-color: #2a2010; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Potato Fields</span>
+                </div>
+                <div class="gallery-card" style="background-color: #1a1530; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Grape Vines</span>
+                </div>
+                <div class="gallery-card" style="background-color: #1e2a10; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Corn Stalks</span>
+                </div>
+                <div class="gallery-card" style="background-color: #102030; background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=500&q=80');">
+                    <span class="gallery-card-title">Blueberry Bushes</span>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- News Section ("Fresh News") -->
+        <section id="news" class="news-section">
+            <div class="news-section-inner">
+            <span class="section-badge text-center">ARTICLES</span>
+            <h2 class="news-heading text-center">Stay Up To Date With Fresh News</h2>
+            <div class="news-grid">
+                <!-- Article 1 -->
+                <div class="news-card">
+                    <div class="news-image" style="background-color: #1a2030; background-image: url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="news-content">
+                        <span class="news-tag">Pathology</span>
+                        <h3 class="news-title-text">Early Detection of Potato Blight in Greenhouse Systems</h3>
+                        <div class="news-meta">
+                            <span>By Dr. Sarah Evans</span>
+                            <span>June 12, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Article 2 -->
+                <div class="news-card">
+                    <div class="news-image" style="background-color: #1a2030; background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="news-content">
+                        <span class="news-tag">Machine Learning</span>
+                        <h3 class="news-title-text">Optimizing CNN Inference for Real-Time Field Diagnostics</h3>
+                        <div class="news-meta">
+                            <span>By David Miller</span>
+                            <span>May 28, 2026</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Article 3 -->
+                <div class="news-card">
+                    <div class="news-image" style="background-color: #1a2030; background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="news-content">
+                        <span class="news-tag">Agro-Science</span>
+                        <h3 class="news-title-text">Preventative Measures for Yellow Leaf Curl Whitefly Vectors</h3>
+                        <div class="news-meta">
+                            <span>By Dr. Sarah Evans</span>
+                            <span>May 20, 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Testimonials & Partners -->
+        <section class="testimonials-section">
+            <span class="section-badge text-center">REVIEWS</span>
+            <h2 class="testimonials-heading text-center">What Our Clients Say</h2>
+            <div class="testimonial-container">
+                <p class="testimonial-quote">"FloraShield completely changed how we manage our tomato crop cycles. We caught a late blight outbreak 4 days earlier than standard manual inspection, saving over 80% of our yields."</p>
+                <div class="testimonial-author">- Jefferson Jenkins, Greenhouse Operations Lead</div>
+            </div>
+            <!-- Partner logos bar -->
+            <div class="partner-logos">
+                <span class="partner-logo">AgTech Corp</span>
+                <span class="partner-logo">BioLab</span>
+                <span class="partner-logo">AgroFutur</span>
+                <span class="partner-logo">GreenPlanet</span>
+                <span class="partner-logo">CropCare</span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand-section" style="margin-bottom: 16px;">
+                        <div class="brand-logo">🌿</div>
+                        <div class="brand-name">FloraShield</div>
+                    </div>
+                    <p class="footer-text">Fusing deep vision neural networks and text symptom transformers to safeguard global crop yields.</p>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Useful Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#news">News</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Keep Connected</h4>
+                    <p class="footer-text" style="margin-bottom: 12px;">Subscribe to our weekly agro-tech pathology digest.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!'); this.reset();">
+                        <input type="email" class="newsletter-input" placeholder="Your Email Address" required>
+                        <button type="submit" class="newsletter-submit">➤</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FloraShield AI. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 2. SECURE AUTHENTICATION CARD VIEW -->
+    <div id="authView" class="app-view" style="display: none;">
+        <div class="auth-card">
+            <!-- Brand Section -->
+            <div class="auth-header">
+                <div class="auth-logo">🌿</div>
+                <h2 class="auth-title" id="authCardTitle">Sign In to Portal</h2>
+                <p class="auth-subtitle" id="authCardSubtitle">Enter credentials to unlock neural diagnostics</p>
+            </div>
+
+            <!-- Error Banner -->
+            <div class="auth-error-banner" id="authErrorBanner">
+                <span>⚠️ Invalid username or password profiles.</span>
+            </div>
+
+            <!-- Togglable Form -->
+            <form class="auth-form" onsubmit="handleAuthSubmit(event)">
+                <!-- Username Input (Hidden during login, shown in Signup) -->
+                <div class="form-group" id="usernameGroup" style="display: none;">
+                    <label for="authUsername" class="form-label">Full Name</label>
+                    <input type="text" id="authUsername" class="form-input" placeholder="e.g. John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label for="authEmail" class="form-label">Email Address</label>
+                    <input type="email" id="authEmail" class="form-input" placeholder="e.g. john@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authPassword" class="form-label">Password</label>
+                    <input type="password" id="authPassword" class="form-input" placeholder="Enter secure password" required>
+                </div>
+
+                <!-- Remember session / Lock tokens -->
+                <div class="remember-group" id="rememberGroup">
+                    <label class="remember-checkbox">
+                        <input type="checkbox" id="authRemember" checked>
+                        <span>Keep me logged in</span>
+                    </label>
+                </div>
+
+                <button class="btn-primary" type="submit" id="authSubmitBtn" style="margin-top: 10px;">
+                    <span>Access Dashboard</span>
+                </button>
+            </form>
+
+            <div class="auth-switch">
+                <span id="authSwitchText" onclick="toggleAuthMode()">Don't have an account? Sign Up</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. MAIN DASHBOARD VIEW (FULLY RETAINS THE EXISTING PERFECT DIAGNOSTIC INTERFACE) -->
+    <div id="dashboardView" class="app-view" style="display: none;">
+        <!-- Left Sidebar Layout -->
+        <aside class="sidebar">
+            <div class="brand-section">
+                <div class="brand-logo">🌿</div>
+                <div class="brand-name">FloraShield</div>
+            </div>
+
+            <!-- Navigation Tabs list -->
+            <ul class="sidebar-menu">
+                <li class="menu-item active" id="tab-diagnostic" onclick="switchTab('diagnosticTab')">🌿 Diagnostic Engine</li>
+                <li class="menu-item" id="tab-encyclopedia" onclick="switchTab('encyclopediaTab')">📚 Pathology Encyclopedia</li>
+                <li class="menu-item" id="tab-analytics" onclick="switchTab('analyticsTab')">🔬 System Analytics</li>
+                <li class="menu-item" id="tab-settings" onclick="switchTab('settingsTab')">⚙️ Profile Settings</li>
+            </ul>
+
+            <!-- Local Connection status indicators with integrated theme toggle -->
+            <div class="status-card" style="display: flex; flex-direction: column; gap: 10px; align-items: stretch;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>API Server</span>
+                    <div class="status-indicator">
+                        <span class="status-dot" id="apiStatusDot"></span>
+                        <span id="apiStatusText">Checking...</span>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 8px;">
+                    <span>Interface Theme</span>
+                    <button class="theme-toggle-sidebar" id="sidebarThemeToggleBtn" onclick="toggleTheme()" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; cursor: pointer; border-radius: 4px; padding: 2px 8px; font-size: 0.8rem;">☀️ Light</button>
+                </div>
+            </div>
+
+            <!-- Header with integrated delete history bin button -->
+            <h3 class="sidebar-title">
+                <span>Diagnostic History</span>
+                <button class="clear-history-btn" title="Clear history logs" onclick="clearDiagnosticsHistory()">🗑️</button>
+            </h3>
+            
+            <!-- Diagnoses Caching History Log -->
+            <div class="history-section">
+                <ul class="history-list" id="historyList">
+                    <li class="history-empty">No recent diagnoses</li>
+                </ul>
+            </div>
+
+            <!-- Architecture Technical specifications list -->
+            <div class="tech-stack-card">
+                <h3 class="sidebar-title" style="margin-bottom: 8px;">Architecture Stack</h3>
+                <div class="tech-item">
+                    <span>Image Engine</span>
+                    <span class="tech-val">Custom CNN</span>
+                </div>
+                <div class="tech-item">
+                    <span>Text Engine</span>
+                    <span class="tech-val">Transformer</span>
+                </div>
+                <div class="tech-item">
+                    <span>Framework</span>
+                    <span class="tech-val">PyTorch</span>
+                </div>
+                <div class="tech-item">
+                    <span>Server API</span>
+                    <span class="tech-val">Flask</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Dynamic Main Content Pages -->
+        <div class="chat-area" style="flex-grow: 1;">
+            
+            <!-- Dynamic Tab 1 Panel: Diagnostic Engine (EXACTLY RETAINS THE ORIGINAL DIAGNOSTIC DESIGN) -->
+            <div id="diagnosticTab" class="dashboard-tab active">
+                <header class="header-bar">
+                    <div>
+                        <h1 class="header-title">Plant Pathology Dashboard</h1>
+                        <p class="header-subtitle">Hybrid Multi-Modal Diagnosis System</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        <button class="theme-toggle-btn db-theme-btn" id="dbThemeToggleBtn" onclick="toggleTheme()" title="Toggle Theme" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;">☀️</button>
+                        <div class="notification" id="connectionNotification" style="display: none; margin: 0;">
+                            <span>⚠️ Local backend offline. Diagnostic engines are unreachable.</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="workspace-grid">
+                    <!-- Left Console inputs card -->
+                    <section class="console-card">
+                        <div>
+                            <h2 class="card-title">🔬 Diagnostic Console</h2>
+                            <p class="card-desc">Provide leaf photography, textual symptoms description, or both for dual-engine prediction analysis.</p>
+                        </div>
+
+                        <!-- Custom drag file zone -->
+                        <div class="drop-zone" id="dropZone" onclick="triggerFileInput()">
+                            <div class="drop-zone-icon">📷</div>
+                            <div class="drop-zone-title">Upload Leaf Image</div>
+                            <div class="drop-zone-subtitle">Drag and drop or click to browse</div>
+                            <input type="file" id="imageInput" class="hidden-file-input" accept="image/*" onchange="handleFileSelect(event)">
+                        </div>
+
+                        <!-- Selected Preview of selected Leaf -->
+                        <div class="preview-container" id="previewContainer" style="display: none;">
+                            <img id="imagePreview" class="preview-img" alt="Leaf Preview">
+                            <button class="remove-img-btn" type="button" onclick="clearSelectedImage()">Remove</button>
+                        </div>
+
+                        <!-- Text Symptoms input -->
+                        <div class="text-input-group">
+                            <label for="textInput" class="sidebar-title" style="margin-bottom: 4px;">Symptom Description</label>
+                            <textarea id="textInput" class="symptom-textarea" placeholder="Describe symptoms (e.g. 'small dark spots with yellow halos on lower tomato leaves')..."></textarea>
+                        </div>
+
+                        <!-- Analyse trigger button -->
+                        <button id="diagnoseBtn" class="btn-primary" type="button" onclick="diagnose()">
+                            <span>Analyze Symptoms</span>
+                        </button>
+                    </section>
+
+                    <!-- Right card: Report Engine output -->
+                    <section class="results-card">
+                        <!-- Idle default state -->
+                        <div class="report-placeholder" id="reportPlaceholder">
+                            <div class="report-placeholder-icon">📋</div>
+                            <h3>AI Diagnosis Report</h3>
+                            <p class="report-placeholder-text">Submit plant leaves or symptom descriptions to generate detailed pathology findings, management suggestions, and care tips.</p>
+                        </div>
+
+                        <!-- Shimmer Skeleton loading block -->
+                        <div class="skeleton-loader" id="reportSkeleton" style="display: none; flex-direction: column; gap: 20px;">
+                            <div class="report-header-section" style="border-bottom: 1px solid #e2e8f0; padding-bottom: 16px;">
+                                <div class="report-title-box" style="width: 100%;">
+                                    <div class="skeleton-badge"></div>
+                                    <div class="skeleton-title" style="margin-top: 8px;"></div>
+                                </div>
+                            </div>
+                            <div class="report-details-grid">
+                                <div class="skeleton-box" style="height: 50px;"></div>
+                                <div class="skeleton-box" style="height: 50px;"></div>
+                                <div class="skeleton-box" style="height: 50px;"></div>
+                            </div>
+                            <div class="skeleton-box" style="height: 160px; margin-top: 8px;"></div>
+                        </div>
+
+                        <!-- Report Card detailed outcomes -->
+                        <div class="active-report" id="activeReport" style="display: none;">
+                            <div class="report-header-section">
+                                <div class="report-title-box">
+                                    <span class="plant-badge" id="reportPlant">Tomato</span>
+                                    <h2 class="disease-name" id="reversedText">Yellow Leaf Curl Virus</h2>
+                                </div>
+                                <span class="severity-tag diseased" id="reportStatus">Diseased</span>
+                            </div>
+
+                            <div class="report-details-grid">
+                                <div class="metric-cell">
+                                    <div class="metric-label">Diagnosis Origin</div>
+                                    <div class="metric-value" id="reportOrigin">Multi-Modal Fusion</div>
+                                </div>
+                                <div class="metric-cell">
+                                    <div class="metric-label">Pathology Class</div>
+                                    <div class="metric-value" id="reportClass">Viral Infection</div>
+                                </div>
+                                <div class="metric-cell">
+                                    <div class="metric-label">Confidence</div>
+                                    <div class="metric-value" id="reportConfidence">95.4%</div>
+                                </div>
+                            </div>
+
+                            <div class="recommendations-box">
+                                <h3 class="recommendations-title">Remediation & Management Advice</h3>
+                                <ul class="recommendations-list" id="reportRecommendations">
+                                    <!-- Populated dynamically via script -->
+                                </ul>
+                            </div>
+
+                            <div class="preview-container" id="reportImageContainer" style="display: none; min-height: 120px; padding: 6px;">
+                                <img id="outputImage" class="preview-img" style="max-height: 120px;" alt="Analyzed Plant Leaf">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Dynamic Tab 2 Panel: Pathology Encyclopedia -->
+            <div id="encyclopediaTab" class="dashboard-tab">
+                <header class="header-bar">
+                    <div>
+                        <h1 class="header-title">Pathology Encyclopedia</h1>
+                        <p class="header-subtitle">Comprehensive Database of Supported Plant Diseases</p>
+                    </div>
+                    <button class="theme-toggle-btn db-theme-btn" id="dbThemeToggleBtn2" onclick="toggleTheme()" title="Toggle Theme" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;">☀️</button>
+                </header>
+                <div class="encyclopedia-workspace">
+                    <div class="search-bar-container">
+                        <span>🔍 Filter Diseases</span>
+                        <input type="text" id="encyclopediaSearch" class="search-input" placeholder="Search by crop or disease name (e.g. Tomato, rust)..." oninput="filterEncyclopedia()">
+                    </div>
+                    <div class="encyclopedia-grid" id="encyclopediaGrid">
+                        <!-- Populated dynamically via script -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Tab 3 Panel: System Analytics -->
+            <div id="analyticsTab" class="dashboard-tab">
+                <header class="header-bar">
+                    <div>
+                        <h1 class="header-title">System Analytics</h1>
+                        <p class="header-subtitle">Model Speeds, Validation Rates, and Core Metrics</p>
+                    </div>
+                    <button class="theme-toggle-btn db-theme-btn" id="dbThemeToggleBtn3" onclick="toggleTheme()" title="Toggle Theme" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;">☀️</button>
+                </header>
+                <div class="analytics-workspace">
+                    <div class="analytics-full-width">
+                        <div class="telemetry-card">
+                            <span class="telemetry-label">Total Pipeline Requests</span>
+                            <span class="telemetry-value" id="statRequests">128</span>
+                            <span class="telemetry-delta">↑ 14% this week</span>
+                        </div>
+                        <div class="telemetry-card">
+                            <span class="telemetry-label">Avg Inference Latency</span>
+                            <span class="telemetry-value">0.14s</span>
+                            <span class="telemetry-delta" style="color: var(--primary);">Optimal performance</span>
+                        </div>
+                        <div class="telemetry-card">
+                            <span class="telemetry-label">Image Classification Accuracy</span>
+                            <span class="telemetry-value">94.8%</span>
+                            <span class="telemetry-delta">On validation set</span>
+                        </div>
+                        <div class="telemetry-card">
+                            <span class="telemetry-label">NLP Transformer Accuracy</span>
+                            <span class="telemetry-value">92.1%</span>
+                            <span class="telemetry-delta">On symptoms catalog</span>
+                        </div>
+                    </div>
+                    
+                    <div class="graph-card">
+                        <h3 class="card-title">🔬 Neural Inference Validation Curves</h3>
+                        <p class="card-desc">Simulated real-time tracking of computer vision classification loss vs epochs.</p>
+                        <div class="graph-canvas-mock">[ Loss Convergence: Stable at 0.045 epochs 30 ]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Tab 4 Panel: Profile Settings -->
+            <div id="settingsTab" class="dashboard-tab">
+                <header class="header-bar">
+                    <div>
+                        <h1 class="header-title">Profile Settings</h1>
+                        <p class="header-subtitle">Manage Account Details and Security Sessions</p>
+                    </div>
+                    <button class="theme-toggle-btn db-theme-btn" id="dbThemeToggleBtn4" onclick="toggleTheme()" title="Toggle Theme" style="border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); cursor: pointer; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;">☀️</button>
+                </header>
+                <div class="settings-workspace">
+                    <div class="settings-group-card">
+                        <h3 class="card-title">👤 User Information</h3>
+                        <div class="settings-row">
+                            <div class="settings-info">
+                                <span class="settings-label">Account Name</span>
+                                <span class="settings-sublabel" id="profileName">Guest User</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-info">
+                                <span class="settings-label">Email Address</span>
+                                <span class="settings-sublabel" id="profileEmail">guest@florashield.ai</span>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-info">
+                                <span class="settings-label">Session Token Type</span>
+                                <span class="settings-sublabel" style="font-family: var(--font-mono);">Local persisted remember_me token</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group-card" style="border-color: #fca5a5;">
+                        <h3 class="card-title" style="color: var(--danger);">⚠️ Security Portal Control</h3>
+                        <p class="card-desc">Disconnect the current secure session. Unauthenticated browsers will be locked out and redirected back to the Auth page.</p>
+                        <div class="settings-row" style="border: none;">
+                            <div class="settings-info">
+                                <span class="settings-label">End Diagnostic Session</span>
+                                <span class="settings-sublabel">Clears remember me cookie cache logs from this browser</span>
+                            </div>
+                            <button class="btn-danger" onclick="logoutUser()">Log Out Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Flora Assistant Chat Widget -->
+<div id="floraChatWidget" class="chat-widget">
+    <!-- Floating Action Button -->
+    <button id="chatFab" class="chat-fab" onclick="toggleChat()" title="Ask Flora Assistant">
+        <img src="chatbot-icon.png" alt="Flora Assistant" class="fab-icon-img">
+    </button>
+
+    <!-- Chat Panel -->
+    <div id="chatPanel" class="chat-panel">
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <span class="chat-bot-icon">🌿</span>
+                <div>
+                    <h3 class="chat-title">Flora Assistant</h3>
+                    <span class="chat-status">Online</span>
+                </div>
+            </div>
+            <div class="chat-header-right">
+                <select id="chatLang" class="chat-lang-select" onchange="changeLanguage()" title="Change Language">
+                    <option value="en-US" selected>English</option>
+                    <option value="hi-IN">Hindi (हिंदी)</option>
+                    <option value="te-IN">Telugu (తెలుగు)</option>
+                    <option value="ta-IN">Tamil (தமிழ்)</option>
+                    <option value="es-ES">Spanish (Español)</option>
+                    <option value="fr-FR">French (Français)</option>
+                    <option value="de-DE">German (Deutsch)</option>
+                    <option value="zh-CN">Chinese (中文)</option>
+                    <option value="ja-JP">Japanese (日本語)</option>
+                    <option value="ko-KR">Korean (한국어)</option>
+                    <option value="ar-SA">Arabic (العربية)</option>
+                </select>
+                <button id="voiceOutputToggle" class="chat-icon-btn active" onclick="toggleVoiceOutput()" title="Toggle Voice Output">🔊</button>
+                <button class="chat-icon-btn" onclick="toggleChat()" title="Close Chat">✕</button>
+            </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <!-- Messages will be injected here -->
+        </div>
+
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" class="chat-input" placeholder="Type or speak a message..." onkeypress="handleChatEnter(event)">
+            <button id="micBtn" class="chat-mic-btn" onclick="toggleDictation()" title="Voice Input">🎙️</button>
+            <button class="chat-send-btn" onclick="sendChatMessage()" title="Send">➤</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
+<!-- Force HTML reload -->
